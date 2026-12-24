@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Jatin AI — Personal & Safety Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #09090B;
+      --bg-surface: #121216;
+      --bg-elevated: #1A1A21;
+      --bg-input: #16161C;
+      --border-subtle: rgba(212, 175, 55, 0.16);
+      --border-strong: rgba(212, 175, 55, 0.42);
+      --gold-1: #F7E199;
+      --gold-2: #D4AF37;
+      --gold-3: #9A7B1C;
+      --gold-glow: rgba(212, 175, 55, 0.18);
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --danger: #EF4444;
+      --danger-dark: #991B1B;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --success: #22C55E;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      overscroll-behavior: none;
+      overflow: hidden;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 760px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.06), transparent 45%), var(--bg-base);
+      position: relative;
+      border-left: 1px solid rgba(255,255,255,0.03);
+      border-right: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(12, 12, 15, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--gold-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      color: #09090B;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 14px var(--gold-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #FFFFFF, var(--gold-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--gold-2);
+      display: block;
+      font-weight: 500;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #09090B;
+    }
+
+    .sos-header-btn {
+      background: linear-gradient(135deg, #DC2626, #991B1B);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 160, 160, 0.35);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+      animation: sosPulse 2.4s infinite;
+    }
+
+    @keyframes sosPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.65); }
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--border-strong);
+      color: var(--gold-1);
+    }
+
+    .nav-tab.sos-tab.active {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+    }
+
+    /* Main Content Views */
+    .view-container {
+      flex: 1;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .view-container.active {
+      display: flex;
+    }
+
+    /* Chat View */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.25);
+      border-radius: 4px;
+    }
+
+    .welcome-card {
+      margin: auto 0;
+      padding: 22px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(26, 26, 33, 0.9), rgba(14, 14, 18, 0.95));
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .welcome-badge {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      color: #09090B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 6px 24px var(--gold-glow);
+    }
+
+    .welcome-card h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--gold-1);
+    }
+
+    .welcome-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .quick-prompts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .quick-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 11px;
+      color: var(--text-primary);
+      font-size: 12px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-chip:active {
+      border-color: var(--gold-2);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .quick-chip strong {
+      display: block;
+      color: var(--gold-2);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    /* Message Rows */
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .msg-row.assistant .msg-avatar {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #09090B;
+    }
+
+    .msg-row.user .msg-avatar {
+      background: #27272A;
+      color: var(--gold-1);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .msg-bubble {
+      max-width: 84%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      word-wrap: break-word;
+      position: relative;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(154, 123, 28, 0.16));
+      border: 1px solid var(--border-strong);
+      color: #FFFFFF;
+      border-top-right-radius: 4px;
+    }
+
+    .msg-row.assistant .msg-bubble {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border-top-left-radius: 4px;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .copy-mini {
+      background: none;
+      border: none;
+      color: var(--gold-2);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .inline-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .inline-action-btn.sos {
+      background: #DC2626;
+      color: #FFF;
+    }
+
+    .inline-action-btn.gold {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-1);
+    }
+
+    /* Typing Indicator */
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      background: var(--gold-2);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Composer */
+    .chat-composer-wrap {
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      background: rgba(12, 12, 15, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .voice-status {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-1);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .voice-status.active {
+      display: flex;
+    }
+
+    .composer-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 6px 8px 6px 14px;
+      transition: border-color 0.2s;
+    }
+
+    .composer-box:focus-within {
+      border-color: var(--gold-2);
+    }
+
+    #chatInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px; /* Prevents auto-zoom on Android/iOS */
+      line-height: 1.4;
+      max-height: 110px;
+      resize: none;
+      padding: 6px 0;
+    }
+
+    #chatInput::placeholder {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .composer-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .mic-btn {
+      background: var(--bg-elevated);
+      color: var(--gold-1);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mic-btn.listening {
+      background: #DC2626;
+      color: #FFF;
+      border-color: #FCA5A5;
+      animation: sosPulse 1.2s infinite;
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #09090B;
+      font-weight: 700;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Scrollable Sections (SOS & Contacts) */
+    .section-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px calc(24px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-1);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sos-hero {
+      background: linear-gradient(155deg, rgba(153, 27, 27, 0.35), rgba(18, 18, 22, 0.96));
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    .sos-hero h2 {
+      font-size: 18px;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .sos-hero p {
+      font-size: 13px;
+      color: #E4E4E7;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .sos-dial-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 24px rgba(220, 38, 38, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .sos-dial-btn:active {
+      transform: scale(0.98);
+    }
+
+    .honesty-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .helpline-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .helpline-item:active {
+      border-color: var(--gold-2);
+    }
+
+    .helpline-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-1);
+    }
+
+    .helpline-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Safety Accordion */
+    .guide-item {
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .guide-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      padding: 12px 13px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .guide-body {
+      display: none;
+      padding: 0 13px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 9px;
+    }
+
+    .guide-item.open .guide-body {
+      display: block;
+    }
+
+    /* Contacts Form & List */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold-2);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #09090B;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .contact-card {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .contact-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .contact-rel {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--gold-1);
+      background: rgba(212, 175, 55, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .contact-phone {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-call {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+    }
+
+    .btn-sms {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-1);
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #FCA5A5;
+      padding: 9px 12px;
+    }
+
+    /* Slide-over Drawer (History & Settings) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 82%;
+      max-width: 310px;
+      background: #0E0E12;
+      border-right: 1px solid var(--border-subtle);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 14px calc(16px + var(--safe-bottom));
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .new-chat-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #09090B;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .history-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .history-item.active {
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--gold-1);
+    }
+
+    .history-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      margin-right: 8px;
+    }
+
+    .history-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 5px;
+      font-size: 14px;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 12px;
+      margin-top: 10px;
+    }
+
+    .settings-box label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold-2);
+      margin-bottom: 5px;
+    }
+
+    .settings-box small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1E1E26;
+      border: 1px solid var(--gold-2);
+      color: var(--gold-1);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="openDrawerBtn" aria-label="Chat History">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="brand">
+          <div class="brand-logo">J</div>
+          <div class="brand-text">
+            <h1>Jatin AI</h1>
+            <span id="brandSubtitle">Personal & Safety AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="hi">हिं</button>
+        </div>
+        <button class="sos-header-btn" id="quickSosBtn">
+          <span>SOS</span> 112
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Mobile Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-view="chatView" id="tabChat">
+        <span>💬</span> <span data-i18n="tabChat">AI Chat</span>
+      </button>
+      <button class="nav-tab sos-tab" data-view="sosView" id="tabSos">
+        <span>🚨</span> <span data-i18n="tabSos">SOS 112</span>
+      </button>
+      <button class="nav-tab" data-view="contactsView" id="tabContacts">
+        <span>👥</span> <span data-i18n="tabContacts">Contacts</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: CHAT INTERFACE -->
+    <main class="view-container active" id="chatView">
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-composer-wrap">
+        <div class="voice-status" id="voiceStatus">
+          <span id="voiceStatusText">Listening... Speak now</span>
+          <button id="stopVoiceBtn" style="background:none;border:none;color:#FCA5A5;font-weight:700;cursor:pointer;">Stop</button>
+        </div>
+        <div class="composer-box">
+          <textarea id="chatInput" rows="1" placeholder="Ask Jatin AI anything..."></textarea>
+          <button class="composer-btn mic-btn" id="micBtn" aria-label="Voice Input">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </button>
+          <button class="composer-btn send-btn" id="sendBtn" aria-label="Send Message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: EMERGENCY SOS & SAFETY -->
+    <section class="view-container" id="sosView">
+      <div class="section-scroll">
+        <div class="card sos-hero">
+          <h2 data-i18n="sosTitle">India Emergency SOS</h2>
+          <p data-i18n="sosDesc">Need Police, Ambulance, or Fire immediately? Tap below to open your phone dialer for India's unified emergency helpline 112.</p>
+          <a href="tel:112" class="sos-dial-btn" id="dial112Btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span data-i18n="call112">Open Dialer: Call 112</span>
+          </a>
+          <div class="honesty-note" data-i18n="honestyBanner">
+            Notice: Tapping Call or SMS opens your phone's native app. Jatin AI never claims a call or message was sent unless you complete and confirm it on your device.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📞 <span data-i18n="indiaHelplines">India Emergency Helplines</span></div>
+          <div class="helpline-grid">
+            <a href="tel:108" class="helpline-item">
+              <span class="helpline-num">108</span>
+              <span class="helpline-label" data-i18n="hlAmbulance">Ambulance / Medical</span>
+            </a>
+            <a href="tel:100" class="helpline-item">
+              <span class="helpline-num">100</span>
+              <span class="helpline-label" data-i18n="hlPolice">Police Control Room</span>
+            </a>
+            <a href="tel:101" class="helpline-item">
+              <span class="helpline-num">101</span>
+              <span class="helpline-label" data-i18n="hlFire">Fire & Rescue</span>
+            </a>
+            <a href="tel:1091" class="helpline-item">
+              <span class="helpline-num">1091</span>
+              <span class="helpline-label" data-i18n="hlWomen">Women Helpline</span>
+            </a>
+            <a href="tel:1098" class="helpline-item">
+              <span class="helpline-num">1098</span>
+              <span class="helpline-label" data-i18n="hlChild">Child Helpline</span>
+            </a>
+            <a href="tel:1930" class="helpline-item">
+              <span class="helpline-num">1930</span>
+              <span class="helpline-label" data-i18n="hlCyber">Cyber Fraud</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🛡️ <span data-i18n="safetyGuideTitle">Emergency Safety Guidance</span></div>
+          <div id="safetyGuidesContainer"></div>
+          <button class="btn-gold" id="askSafetyChatBtn" style="margin-top:8px;" data-i18n="askAiSafety">
+            Ask Jatin AI for Step-by-Step Help
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TRUSTED EMERGENCY CONTACTS -->
+    <section class="view-container" id="contactsView">
+      <div class="section-scroll">
+        <div class="card">
+          <div class="card-title">➕ <span data-i18n="addContactTitle">Add Trusted Emergency Contact</span></div>
+          <form class="form-grid" id="contactForm">
+            <input type="text" id="contactName" class="input-field" placeholder="Full Name (e.g., Papa / Aarav)" required />
+            <input type="text" id="contactRelation" class="input-field" placeholder="Relationship (e.g., Family, Doctor, Friend)" required />
+            <input type="tel" id="contactPhone" class="input-field" placeholder="Phone Number (e.g., +919876543210)" required />
+            <button type="submit" class="btn-gold" data-i18n="saveContactBtn">Save Trusted Contact</button>
+          </form>
+          <div class="honesty-note" data-i18n="contactsHonesty">
+            Saved locally on your phone. Tapping Call or SMS draft opens your device's dialer or messaging app—you must confirm sending there.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📍 <span data-i18n="locationOptTitle">Optional GPS Location for SMS Drafts</span></div>
+          <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;" id="locationStatusText" data-i18n="locationDefault">
+            Location is not attached. Tap below if you want to fetch your coordinates for SMS drafts.
+          </p>
+          <button class="btn-action btn-sms" id="fetchLocationBtn" style="width:100%;padding:10px;" data-i18n="fetchLocBtn">
+            Fetch My Current Location
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">👥 <span data-i18n="savedContactsTitle">Your Trusted Contacts</span></div>
+          <div id="contactsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER (CHAT HISTORY & SETTINGS) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="brand">
+        <div class="brand-logo" style="width:30px;height:30px;font-size:14px;">J</div>
+        <div class="brand-text">
+          <h1 style="font-size:15px;">Jatin AI</h1>
+        </div>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" style="width:34px;height:34px;">✕</button>
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">
+      <span>＋</span> <span data-i18n="newChat">New Chat</span>
+    </button>
+
+    <div class="history-label" data-i18n="chatHistory">Chat History</div>
+    <div class="history-list" id="historyList"></div>
+
+    <div class="drawer-footer">
+      <div class="settings-box">
+        <label for="apiKeyInput" data-i18n="apiKeyLabel">Optional OpenAI API Key</label>
+        <input type="password" id="apiKeyInput" class="input-field" style="padding:8px 10px;font-size:13px;" placeholder="sk-... (optional)" />
+        <small data-i18n="apiKeyHint">Leave blank to use Jatin AI's built-in offline bilingual assistant. Stored only in your browser.</small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==========================================
+    // STATE & LOCALIZATION
+    // ==========================================
+    const STORAGE_KEYS = {
+      CHATS: 'jatin_ai_chats_v1',
+      ACTIVE_CHAT: 'jatin_ai_active_chat_v1',
+      CONTACTS: 'jatin_ai_contacts_v1',
+      LANG: 'jatin_ai_lang_v1',
+      API_KEY: 'jatin_ai_apikey_v1'
+    };
+
+    const I18N = {
+      en: {
+        brandSubtitle: 'Personal & Safety AI',
+        tabChat: 'AI Chat',
+        tabSos: 'SOS 112',
+        tabContacts: 'Contacts',
+        chatPlaceholder: 'Ask Jatin AI anything...',
+        welcomeTitle: 'Namaste! I am Jatin AI',
+        welcomeDesc: 'Your bilingual AI companion in English & Hindi, equipped with India emergency guidance and trusted contacts.',
+        sosTitle: 'India Emergency SOS',
+        sosDesc: "Need Police, Ambulance, or Fire immediately? Tap below to open your phone dialer for India's unified emergency helpline 112.",
+        call112: 'Open Dialer: Call 112',
+        honestyBanner: "Notice: Tapping Call or SMS opens your phone's native app. Jatin AI never claims a call or message was sent unless you complete and confirm it on your device.",
+        indiaHelplines: 'India Emergency Helplines',
+        hlAmbulance: 'Ambulance / Medical',
+        hlPolice: 'Police Control Room',
+        hlFire: 'Fire & Rescue',
+        hlWomen: 'Women Helpline',
+        hlChild: 'Child Helpline',
+        hlCyber: 'Cyber Fraud',
+        safetyGuideTitle: 'Emergency Safety Guidance',
+        askAiSafety: 'Ask Jatin AI for Step-by-Step Help',
+        addContactTitle: 'Add Trusted Emergency Contact',
+        saveContactBtn: 'Save Trusted Contact',
+        contactsHonesty: "Saved locally on your phone. Tapping Call or SMS draft opens your device's dialer or messaging app—you must confirm sending there.",
+        locationOptTitle: 'Optional GPS Location for SMS Drafts',
+        locationDefault: 'Location is not attached. Tap below if you want to fetch your coordinates for SMS drafts.',
+        fetchLocBtn: 'Fetch My Current Location',
+        savedContactsTitle: 'Your Trusted Contacts',
+        newChat: 'New Chat',
+        chatHistory: 'Chat History',
+        apiKeyLabel: 'Optional OpenAI API Key',
+        apiKeyHint: "Leave blank to use Jatin AI's built-in bilingual assistant. Stored only in your browser.",
+        noContacts: 'No trusted contacts saved yet. Add a family member or friend above.',
+        callBtn: 'Call',
+        smsBtn: 'SMS Draft',
+        listening: 'Listening (English)... Speak now',
+        voiceUnsupported: 'Voice input is not supported in this browser.',
+        copied: 'Copied to clipboard'
+      },
+      hi: {
+        brandSubtitle: 'पर्सनल और सुरक्षा AI',
+        tabChat: 'AI चैट',
+        tabSos: 'SOS 112',
+        tabContacts: 'संपर्क',
+        chatPlaceholder: 'Jatin AI से कुछ भी पूछें...',
+        welcomeTitle: 'नमस्ते! मैं Jatin AI हूँ',
+        welcomeDesc: 'हिंदी और अंग्रेज़ी में आपका स्मार्ट AI सहायक — भारत की आपातकालीन सुरक्षा गाइड और विश्वसनीय संपर्कों के साथ।',
+        sosTitle: 'भारत आपातकालीन SOS',
+        sosDesc: 'पुलिस, एम्बुलेंस या फायर सहायता चाहिए? 112 पर कॉल करने के लिए नीचे टैप करके अपने फ़ोन का डायलर खोलें।',
+        call112: 'डायलर खोलें: 112 पर कॉल करें',
+        honestyBanner: 'सूचना: कॉल या SMS दबाने पर आपके फ़ोन का मूल ऐप खुलता है। Jatin AI कभी दावा नहीं करता कि कॉल या संदेश भेजा गया है जब तक आप स्वयं उसे पूरा न करें।',
+        indiaHelplines: 'भारत आपातकालीन हेल्पलाइन',
+        hlAmbulance: 'एम्बुलेंस / मेडिकल',
+        hlPolice: 'पुलिस कंट्रोल रूम',
+        hlFire: 'फायर ब्रिगेड',
+        hlWomen: 'महिला हेल्पलाइन',
+        hlChild: 'चाइल्ड हेल्पलाइन',
+        hlCyber: 'साइबर धोखाधड़ी',
+        safetyGuideTitle: 'आपातकालीन सुरक्षा मार्गदर्शन',
+        askAiSafety: 'Jatin AI से तुरंत मार्गदर्शन लें',
+        addContactTitle: 'विश्वसनीय आपातकालीन संपर्क जोड़ें',
+        saveContactBtn: 'संपर्क सहेजें',
+        contactsHonesty: 'यह आपके फ़ोन में सुरक्षित रहता है। कॉल या SMS ड्राफ्ट दबाने पर फ़ोन का डायलर/मैसेज ऐप खुलेगा—भेजने की पुष्टि आपको स्वयं करनी होगी।',
+        locationOptTitle: 'SMS ड्राफ्ट के लिए वैकल्पिक GPS लोकेशन',
+        locationDefault: 'लोकेशन अभी जुड़ी नहीं है। SMS ड्राफ्ट में जोड़ने के लिए नीचे टैप करें।',
+        fetchLocBtn: 'मेरी वर्तमान लोकेशन प्राप्त करें',
+        savedContactsTitle: 'आपके विश्वसनीय संपर्क',
+        newChat: 'नई चैट',
+        chatHistory: 'चैट इतिहास',
+        apiKeyLabel: 'वैकल्पिक OpenAI API कुंजी',
+        apiKeyHint: 'बिल्ट-इन द्विभाषी सहायक के लिए खाली छोड़ें। यह केवल आपके ब्राउज़र में सहेजी जाती है।',
+        noContacts: 'अभी कोई विश्वसनीय संपर्क नहीं जुड़ा है। ऊपर परिवार या मित्र का नंबर जोड़ें।',
+        callBtn: 'कॉल',
+        smsBtn: 'SMS ड्राफ्ट',
+        listening: 'सुन रहा हूँ (हिंदी)... बोलिए',
+        voiceUnsupported: 'इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है।',
+        copied: 'क्लिपबोर्ड पर कॉपी किया गया'
+      }
+    };
+
+    const SAFETY_GUIDES = [
+      {
+        titleEn: 'Personal Threat / Unsafe Situation',
+        titleHi: 'व्यक्तिगत खतरा / असुरक्षित स्थिति',
+        bodyEn: '1. Move immediately to a well-lit, crowded public place (shop, metro, police booth).\n2. Open your phone dialer and call 112.\n3. Share your live location manually via SMS or WhatsApp with a trusted contact.\n4. Do not argue or confront; prioritize distance and visibility.',
+        bodyHi: '1. तुरंत किसी रोशनी वाली भीड़भाड़ वाली जगह (दुकान, पुलिस बूथ, मुख्य सड़क) पर जाएँ।\n2. अपने फ़ोन डायलर से 112 पर कॉल करें।\n3. अपने विश्वसनीय संपर्क को मैन्युअल रूप से अपनी लोकेशन भेजें।\n4. बहस से बचें और सुरक्षित दूरी बनाए रखें।'
+      },
+      {
+        titleEn: 'Medical Emergency & First Aid',
+        titleHi: 'मेडिकल इमरजेंसी और प्राथमिक उपचार',
+        bodyEn: '1. Call 108 (Ambulance) or 112 immediately.\n2. Check if the person is breathing and conscious.\n3. For heavy bleeding, apply firm direct pressure with a clean cloth.\n4. Do not give water or food to an unconscious person.',
+        bodyHi: '1. तुरंत 108 (एम्बुलेंस) या 112 पर कॉल करें।\n2. जांचें कि व्यक्ति होश में है और सांस ले रहा है या नहीं।\n3. तेज खून बहने पर साफ कपड़े से सीधा दबाव डालें।\n4. बेहोश व्यक्ति को पानी या खाना न दें।'
+      },
+      {
+        titleEn: 'Fire Emergency',
+        titleHi: 'आग लगने की स्थिति में',
+        bodyEn: '1. Evacuate immediately; never use elevators/lifts.\n2. Stay low under smoke and cover nose/mouth with a wet cloth.\n3. Call 101 (Fire) or 112 once outside in a safe area.',
+        bodyHi: '1. तुरंत बाहर निकलें; कभी भी लिफ्ट का उपयोग न करें।\n2. धुएं से बचने के लिए झुककर चलें और गीले कपड़े से मुंह-नाक ढकें।\n3. सुरक्षित स्थान पर पहुंचकर 101 या 112 पर कॉल करें।'
+      },
+      {
+        titleEn: 'Road Accident Response',
+        titleHi: 'सड़क दुर्घटना होने पर',
+        bodyEn: '1. Park safely away from traffic and turn on hazard lights.\n2. Call 112 / 108 with exact landmarks.\n3. Do not remove a motorcyclist’s helmet unless necessary for breathing.',
+        bodyHi: '1. ट्रैफिक से दूर सुरक्षित किनारे रुकें और हैज़र्ड लाइट चालू करें।\n2. सटीक स्थान बताकर 112 / 108 पर कॉल करें।\n3. जब तक सांस लेने में बाधा न हो, घायल का हेलमेट न उतारें।'
+      }
+    ];
+
+    let state = {
+      lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'en',
+      chats: JSON.parse(localStorage.getItem(STORAGE_KEYS.CHATS) || '[]'),
+      activeChatId: localStorage.getItem(STORAGE_KEYS.ACTIVE_CHAT) || null,
+      contacts: JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTACTS) || '[]'),
+      apiKey: localStorage.getItem(STORAGE_KEYS.API_KEY) || '',
+      coordsText: '',
+      isListening: false,
+      isGenerating: false
+    };
+
+    // Ensure at least one chat exists
+    if (!state.chats.length) {
+      const firstId = 'chat_' + Date.now();
+      state.chats.push({ id: firstId, title: 'New Chat', messages: [], updatedAt: Date.now() });
+      state.activeChatId = firstId;
+      saveChats();
+    } else if (!state.chats.find(c => c.id === state.activeChatId)) {
+      state.activeChatId = state.chats[0].id;
+    }
+
+    // ==========================================
+    // DOM REFERENCES
+    // ==========================================
+    const chatMessagesEl = document.getElementById('chatMessages');
+    const chatInputEl = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const micBtn = document.getElementById('micBtn');
+    const voiceStatus = document.getElementById('voiceStatus');
+    const voiceStatusText = document.getElementById('voiceStatusText');
+    const stopVoiceBtn = document.getElementById('stopVoiceBtn');
+    const historyListEl = document.getElementById('historyList');
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const toastEl = document.getElementById('toast');
+
+    apiKeyInput.value = state.apiKey;
+
+    // ==========================================
+    // HELPERS
+    // ==========================================
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatText(str) {
+      return escapeHTML(str)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function saveChats() {
+      localStorage.setItem(STORAGE_KEYS.CHATS, JSON.stringify(state.chats));
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_CHAT, state.activeChatId);
+    }
+
+    function saveContacts() {
+      localStorage.setItem(STORAGE_KEYS.CONTACTS, JSON.stringify(state.contacts));
+    }
+
+    function getActiveChat() {
+      return state.chats.find(c => c.id === state.activeChatId) || state.chats[0];
+    }
+
+    // ==========================================
+    // LANGUAGE & UI RENDERING
+    // ==========================================
+    function applyLanguage() {
+      const dict = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById('brandSubtitle').textContent = dict.brandSubtitle;
+      chatInputEl.placeholder = dict.chatPlaceholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      });
+
+      renderSafetyGuides();
+      renderContacts();
+      renderChat();
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.view === viewId);
+      });
+    }
+
+    // ==========================================
+    // CHAT RENDERING & HISTORY
+    // ==========================================
+    function renderChat() {
+      const chat = getActiveChat();
+      const dict = I18N[state.lang];
+      chatMessagesEl.innerHTML = '';
+
+      if (!chat.messages.length) {
+        const prompts = state.lang === 'hi' ? [
+          { tag: 'सुरक्षा', text: 'आपातकाल में सुरक्षित रहने के 5 नियम बताओ' },
+          { tag: 'उत्पादकता', text: 'मेरे दिन का स्मार्ट टाइम-टेबल बनाओ' },
+          { tag: 'स्वास्थ्य', text: 'तनाव कम करने के लिए 2 मिनट की सांस तकनीक' },
+          { tag: 'SOS मदद', text: 'मुझे 112 या विश्वसनीय संपर्क से जुड़ना है' }
+        ] : [
+          { tag: 'Safety', text: 'Give me 5 golden personal safety tips' },
+          { tag: 'Productivity', text: 'Plan a focused daily routine for me' },
+          { tag: 'Wellness', text: 'Guide me through a 2-minute calm breathing exercise' },
+          { tag: 'SOS Help', text: 'I need emergency help or want to contact 112' }
+        ];
+
+        const welcomeHTML = `
+          <div class="welcome-card">
+            <div class="welcome-badge">J</div>
+            <h2>${escapeHTML(dict.welcomeTitle)}</h2>
+            <p>${escapeHTML(dict.welcomeDesc)}</p>
+            <div class="quick-prompts">
+              ${prompts.map(p => `
+                <button class="quick-chip" data-prompt="${escapeHTML(p.text)}">
+                  <strong>${escapeHTML(p.tag)}</strong>
+                  ${escapeHTML(p.text)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        chatMessagesEl.innerHTML = welcomeHTML;
+        chatMessagesEl.querySelectorAll('.quick-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            chatInputEl.value = chip.dataset.prompt;
+            sendMessage();
+          });
+        });
+      } else {
+        chat.messages.forEach(msg => appendMessageDOM(msg));
+      }
+
+      renderHistoryList();
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function appendMessageDOM(msg) {
+      const row = document.createElement('div');
+      row.className = `msg-row ${msg.role}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'msg-avatar';
+      avatar.textContent = msg.role === 'assistant' ? 'J' : (state.lang === 'hi' ? 'आप' : 'You');
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.innerHTML = `<div>${formatText(msg.content)}</div>`;
+
+      if (msg.emergencyActions) {
+        const actions = document.createElement('div');
+        actions.className = 'inline-actions';
+        actions.innerHTML = `
+          <a href="tel:112" class="inline-action-btn sos">📞 ${state.lang === 'hi' ? 'डायलर खोलें (112)' : 'Open Dialer (112)'}</a>
+          <button class="inline-action-btn gold" onclick="switchView('contactsView')">👥 ${state.lang === 'hi' ? 'विश्वसनीय संपर्क' : 'Trusted Contacts'}</button>
+        `;
+        bubble.appendChild(actions);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+      const timeStr = new Date(msg.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      meta.innerHTML = `<span>${timeStr}</span>`;
+      if (msg.role === 'assistant') {
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-mini';
+        copyBtn.textContent = state.lang === 'hi' ? 'कॉपी' : 'Copy';
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(msg.content);
+          showToast(I18N[state.lang].copied);
+        };
+        meta.appendChild(copyBtn);
+      }
+
+      bubble.appendChild(meta);
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      chatMessagesEl.appendChild(row);
+    }
+
+    function renderHistoryList() {
+      historyListEl.innerHTML = '';
+      const sorted = [...state.chats].sort((a, b) => b.updatedAt - a.updatedAt);
+      sorted.forEach(chat => {
+        const item = document.createElement('div');
+        item.className = `history-item ${chat.id === state.activeChatId ? 'active' : ''}`;
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'history-title';
+        titleSpan.textContent = chat.title || (state.lang === 'hi' ? 'नई चैट' : 'New Chat');
+        titleSpan.onclick = () => {
+          state.activeChatId = chat.id;
+          saveChats();
+          renderChat();
+          closeDrawer();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'history-del';
+        delBtn.textContent = '🗑';
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteChat(chat.id);
+        };
+
+        item.appendChild(titleSpan);
+        item.appendChild(delBtn);
+        historyListEl.appendChild(item);
+      });
+    }
+
+    function createNewChat() {
+      const id = 'chat_' + Date.now();
+      state.chats.unshift({
+        id,
+        title: state.lang === 'hi' ? 'नई चैट' : 'New Chat',
+        messages: [],
+        updatedAt: Date.now()
+      });
+      state.activeChatId = id;
+      saveChats();
+      renderChat();
+      switchView('chatView');
+      closeDrawer();
+    }
+
+    function deleteChat(id) {
+      state.chats = state.chats.filter(c => c.id !== id);
+      if (!state.chats.length) {
+        createNewChat();
+        return;
+      }
+      if (state.activeChatId === id) {
+        state.activeChatId = state.chats[0].id;
+      }
+      saveChats();
+      renderChat();
+    }
+
+    // ==========================================
+    // AI RESPONSE ENGINE (BILINGUAL + OPTIONAL API)
+    // ==========================================
+    function isEmergencyIntent(text) {
+      return /(sos|112|emergency|help me|danger|police|ambulance|fire|accident|bleeding|attack|threat|call my|message my|बचाओ|आपातकाल|मदद|पुलिस|एम्बुलेंस|खतरा|कॉल करो|संदेश भेजो)/i.test(text);
+    }
+
+    function generateLocalReply(userText) {
+      const t = userText.toLowerCase();
+      const isHi = state.lang === 'hi' || /[\u0900-\u097F]/.test(userText);
+
+      // Emergency Check (Never claim calls/messages were sent!)
+      if (isEmergencyIntent(userText)) {
+        return {
+          emergencyActions: true,
+          content: isHi
+            ? `**महत्वपूर्ण सूचना:** मैं एक वेब AI सहायक हूँ—मैंने कोई कॉल या SMS **नहीं** भेजा है और न ही अपने आप भेज सकता हूँ। कॉल या संदेश तभी जाएगा जब आप नीचे दिए गए बटन से अपने फ़ोन का डायलर/मैसेज ऐप खोलकर स्वयं पुष्टि करेंगे।\n\n**तुरंत सुरक्षा कदम:**\n1. यदि आप खतरे में हैं, तो तुरंत नीचे **112 डायलर खोलें** पर टैप करें।\n2. किसी सुरक्षित, रोशनी और भीड़ वाली जगह पर जाएँ।\n3. अपने परिवार या मित्र को सूचित करने के लिए **विश्वसनीय संपर्क** टैब से कॉल या SMS ड्राफ्ट खोलें।\n\nगहरी सांस लें—आप क्या स्थिति झेल रहे हैं? मैं शांत कदमों में आपकी मदद कर सकता हूँ।`
+            : `**Important Notice:** As a web assistant, I have **not** placed any call or sent any SMS automatically—calls and messages are only sent when you open your phone's dialer/SMS app and confirm them.\n\n**Immediate Safety Steps:**\n1. If you are in danger, tap **Open Dialer (112)** below right now.\n2. Move to a well-lit, populated, safe location.\n3. Use **Trusted Contacts** below to open a call or pre-filled SMS draft to your family/friends.\n\nTake a slow breath. Tell me what is happening if you need calm step-by-step guidance.`
+        };
+      }
+
+      // Greetings
+      if (/^(hi|hello|hey|namaste|namaskar|नमस्ते|हाय|हेलो)/i.test(t.trim())) {
+        return {
+          content: isHi
+            ? `नमस्ते! मैं **Jatin AI** हूँ। आज मैं आपकी किस प्रकार सहायता कर सकता हूँ? आप मुझसे पढ़ाई, काम, प्लानिंग, हिंदी/अंग्रेज़ी लेखन या आपातकालीन सुरक्षा मार्गदर्शन पूछ सकते हैं।`
+            : `Namaste! I'm **Jatin AI**. How can I assist you today? Ask me about productivity, writing, coding, daily planning, or emergency safety guidance.`
+        };
+      }
+
+      // Time / Date
+      if (/(time|date|today|समय|तारीख|आज)/i.test(t)) {
+        const now = new Date();
+        return {
+          content: isHi
+            ? `अभी का समय **${now.toLocaleTimeString('hi-IN')}** है और आज की तारीख **${now.toLocaleDateString('hi-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}** है।`
+            : `The current time is **${now.toLocaleTimeString('en-IN')}**, and today is **${now.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}**.`
+        };
+      }
+
+      // Calm / Breathing / Stress
+      if (/(calm|breath|stress|panic|anxiety|सांस|तनाव|घबराहट|शांत)/i.test(t)) {
+        return {
+          content: isHi
+            ? `आइए 2 मिनट में मन शांत करें (**4-4-6 तकनीक**):\n1. नाक से **4 सेकंड** तक गहरी सांस अंदर लें।\n2. **4 सेकंड** तक सांस रोकें।\n3. मुंह से धीरे-धीरे **6 सेकंड** में सांस बाहर छोड़ें।\n\nइसे 5 बार दोहराएँ। आप सुरक्षित हैं और एक-एक कदम आगे बढ़ सकते हैं।`
+            : `Let's do a quick **4-4-6 grounding breath**:\n1. Inhale gently through your nose for **4 seconds**.\n2. Hold softly for **4 seconds**.\n3. Exhale slowly through your mouth for **6 seconds**.\n\nRepeat 5 times. Notice 3 things you can see around you right now.`
+        };
+      }
+
+      // Routine / Productivity
+      if (/(routine|plan|schedule|study|टाइम|रूटीन|पढ़ाई|प्लान)/i.test(t)) {
+        return {
+          content: isHi
+            ? `यहाँ एक संतुलित दैनिक योजना है:\n• **सुबह (20 मिनट):** पानी पिएँ, स्ट्रेचिंग करें और दिन के 3 मुख्य लक्ष्य लिखें।\n• **फोकस ब्लॉक (90 मिनट):** बिना फ़ोन डिस्ट्रैक्शन के सबसे ज़रूरी काम पूरा करें।\n• **दोपहर ब्रेक:** 15 मिनट टहलें और हल्का भोजन लें।\n• **शाम रिव्यू (10 मिनट):** कल की तैयारी करें और स्क्रीन समय कम रखें।\n\nबताइए आपका मुख्य लक्ष्य क्या है, मैं उसके अनुसार कस्टम शेड्यूल बना दूँगा!`
+            : `Here is a crisp, high-focus daily structure:\n• **Morning (20m):** Hydrate, stretch, and write down your top 3 priorities.\n• **Deep Work (90m):** Tackle your hardest task with notifications silenced.\n• **Midday Reset:** Step away from screens for 15 minutes.\n• **Evening Review (10m):** Check off wins and prep tomorrow.\n\nTell me your profession or study goal and I will tailor this for you!`
+        };
+      }
+
+      // Safety tips
+      if (/(safety|safe|tips|सुरक्षा|नियम)/i.test(t)) {
+        return {
+          content: isHi
+            ? `**व्यक्तिगत सुरक्षा के 5 सुनहरे नियम:**\n1. अपने **विश्वसनीय संपर्क** हमेशा अपडेट रखें (Contacts टैब में जोड़ें)।\n2. यात्रा के समय परिवार को रूट और वाहन नंबर की जानकारी दें।\n3. फ़ोन की बैटरी 20% से ऊपर रखने की आदत डालें।\n4. किसी भी संदिग्ध स्थिति में तुरंत भीड़ वाली जगह पर जाएँ और **112** डायल करें।\n5. अपने आसपास की स्थिति के प्रति सजग रहें।`
+            : `**5 Golden Personal Safety Tips:**\n1. Keep your **Trusted Contacts** updated in the Contacts tab.\n2. Share trip details or cab numbers manually with family when traveling late.\n3. Keep your phone battery above 20% or carry a compact power bank.\n4. In any threatening situation, move toward lighted/crowded areas and dial **112**.\n5. Trust your instincts—leave early if a situation feels off.`
+        };
+      }
+
+      // General helpful fallback
+      return {
+        content: isHi
+          ? `मैंने आपका संदेश पढ़ा: **"${userText}"**\n\nमैं आपकी हिंदी और अंग्रेज़ी में मदद कर सकता हूँ—जैसे योजना बनाना, संदेश लिखना, स्वास्थ्य/तनाव टिप्स या **112 सुरक्षा मार्गदर्शन**।\n\n💡 *टिप: यदि आप हर विषय पर गहन AI उत्तर चाहते हैं, तो बाईं ओर मेन्यू (☰) में अपनी OpenAI API कुंजी जोड़ सकते हैं।*`
+          : `I received your message: **"${userText}"**\n\nRight now I'm running in fast built-in mode (ideal for quick help, routines, calm guidance, and India SOS support).\n\n💡 *Tip: For full open-ended AI conversations on any topic, you can optionally add an OpenAI API key in the left menu (☰).*`
+      };
+    }
+
+    async function getAssistantReply(userText, chatHistory) {
+      if (isEmergencyIntent(userText)) {
+        // Always prioritize safe, honest emergency response locally without delay
+        return generateLocalReply(userText);
+      }
+
+      if (state.apiKey && state.apiKey.trim().startsWith('sk-')) {
+        try {
+          const sysPrompt = `You are Jatin AI, a helpful, concise, polite bilingual (English & Hindi) personal and safety assistant for users in India. Reply in ${state.lang === 'hi' ? 'Hindi (Devanagari)' : 'English'} unless the user writes in another language. Never claim you placed an emergency call or sent an SMS—instruct the user to tap the native dialer (112) or Contacts tab.`;
+          const messagesPayload = [
+            { role: 'system', content: sysPrompt },
+            ...chatHistory.slice(-8).map(m => ({ role: m.role, content: m.content }))
+          ];
+
+          const res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${state.apiKey.trim()}`
+            },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              messages: messagesPayload,
+              temperature: 0.7
+            })
+          });
+
+          if (!res.ok) throw new Error('API error');
+          const data = await res.json();
+          const text = data.choices?.[0]?.message?.content?.trim();
+          if (text) return { content: text };
+        } catch (err) {
+          // Graceful fallback to local engine
+          const fallback = generateLocalReply(userText);
+          fallback.content += state.lang === 'hi'
+            ? '\n\n*(नोट: बाहरी API से कनेक्ट नहीं हो सका, इसलिए बिल्ट-इन उत्तर दिखाया गया है।)*'
+            : '\n\n*(Note: Could not reach external API, showing built-in assistant response.)*';
+          return fallback;
+        }
+      }
+
+      return generateLocalReply(userText);
+    }
+
+    async function sendMessage() {
+      const text = chatInputEl.value.trim();
+      if (!text || state.isGenerating) return;
+
+      const chat = getActiveChat();
+      const userMsg = { role: 'user', content: text, timestamp: Date.now() };
+      chat.messages.push(userMsg);
+      chat.updatedAt = Date.now();
+      if (chat.messages.length === 1) {
+        chat.title = text.length > 28 ? text.slice(0, 28) + '…' : text;
+      }
+
+      chatInputEl.value = '';
+      chatInputEl.style.height = 'auto';
+      saveChats();
+
+      if (chat.messages.length === 1) {
+        renderChat();
+      } else {
+        appendMessageDOM(userMsg);
+      }
+
+      // Show typing indicator
+      state.isGenerating = true;
+      sendBtn.disabled = true;
+      const typingRow = document.createElement('div');
+      typingRow.className = 'msg-row assistant';
+      typingRow.innerHTML = `
+        <div class="msg-avatar">J</div>
+        <div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+      `;
+      chatMessagesEl.appendChild(typingRow);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+      await new Promise(r => setTimeout(r, 380));
+      const replyObj = await getAssistantReply(text, chat.messages);
+
+      typingRow.remove();
+      const assistantMsg = {
+        role: 'assistant',
+        content: replyObj.content,
+        emergencyActions: Boolean(replyObj.emergencyActions),
+        timestamp: Date.now()
+      };
+
+      chat.messages.push(assistantMsg);
+      chat.updatedAt = Date.now();
+      saveChats();
+      appendMessageDOM(assistantMsg);
+      renderHistoryList();
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+      state.isGenerating = false;
+      sendBtn.disabled = false;
+    }
+
+    // ==========================================
+    // VOICE INPUT (WEB SPEECH API)
+    // ==========================================
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        state.isListening = true;
+        micBtn.classList.add('listening');
+        voiceStatus.classList.add('active');
+        voiceStatusText.textContent = I18N[state.lang].listening;
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        chatInputEl.value = transcript;
+        autoResizeInput();
+      };
+
+      recognition.onerror = () => {
+        stopVoice();
+      };
+
+      recognition.onend = () => {
+        stopVoice();
+      };
+    }
+
+    function startVoice() {
+      if (!recognition) {
+        showToast(I18N[state.lang].voiceUnsupported);
+        return;
+      }
+      if (state.isListening) {
+        stopVoice();
+        return;
+      }
+      recognition.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+      try {
+        recognition.start();
+      } catch (e) {
+        stopVoice();
+      }
+    }
+
+    function stopVoice() {
+      state.isListening = false;
+      micBtn.classList.remove('listening');
+      voiceStatus.classList.remove('active');
+      try { recognition && recognition.stop(); } catch (e) {}
+    }
+
+    // ==========================================
+    // SAFETY GUIDES & CONTACTS
+    // ==========================================
+    function renderSafetyGuides() {
+      const container = document.getElementById('safetyGuidesContainer');
+      container.innerHTML = '';
+      SAFETY_GUIDES.forEach((g, idx) => {
+        const item = document.createElement('div');
+        item.className = `guide-item ${idx === 0 ? 'open' : ''}`;
+        const title = state.lang === 'hi' ? g.titleHi : g.titleEn;
+        const body = state.lang === 'hi' ? g.bodyHi : g.bodyEn;
+        item.innerHTML = `
+          <button class="guide-trigger">
+            <span>${escapeHTML(title)}</span>
+            <span>▾</span>
+          </button>
+          <div class="guide-body">${formatText(body)}</div>
+        `;
+        item.querySelector('.guide-trigger').addEventListener('click', () => {
+          item.classList.toggle('open');
+        });
+        container.appendChild(item);
+      });
+    }
+
+    function buildSmsBody() {
+      const base = state.lang === 'hi'
+        ? 'आपातकालीन सहायता चाहिए! कृपया मुझसे तुरंत संपर्क करें।'
+        : 'SOS! I may need help. Please contact me as soon as possible.';
+      return state.coordsText ? `${base} ${state.coordsText}` : base;
+    }
+
+    function renderContacts() {
+      const list = document.getElementById('contactsList');
+      const dict = I18N[state.lang];
+      list.innerHTML = '';
+
+      if (!state.contacts.length) {
+        list.innerHTML = `<p style="font-size:13px;color:var(--text-muted);">${escapeHTML(dict.noContacts)}</p>`;
+        return;
+      }
+
+      const smsBody = encodeURIComponent(buildSmsBody());
+
+      state.contacts.forEach(c => {
+        const cleanPhone = c.phone.replace(/[^\d+]/g, '');
+        const card = document.createElement('div');
+        card.className = 'contact-card';
+        card.innerHTML = `
+          <div class="contact-top">
+            <div>
+              <span class="contact-name">${escapeHTML(c.name)}</span>
+              <span class="contact-rel">${escapeHTML(c.relation)}</span>
+              <div class="contact-phone">${escapeHTML(c.phone)}</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="tel:${encodeURIComponent(cleanPhone)}" class="btn-action btn-call">📞 ${escapeHTML(dict.callBtn)}</a>
+            <a href="sms:${encodeURIComponent(cleanPhone)}?body=${smsBody}" class="btn-action btn-sms">✉️ ${escapeHTML(dict.smsBtn)}</a>
+            <button class="btn-action btn-del" aria-label="Delete contact">🗑</button>
+          </div>
+        `;
+        card.querySelector('.btn-del').addEventListener('click', () => {
+          state.contacts = state.contacts.filter(item => item.id !== c.id);
+          saveContacts();
+          renderContacts();
+        });
+        list.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // DRAWER & EVENT LISTENERS
+    // ==========================================
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    function autoResizeInput() {
+      chatInputEl.style.height = 'auto';
+      chatInputEl.style.height = Math.min(chatInputEl.scrollHeight, 110) + 'px';
+    }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.getElementById('newChatBtn').addEventListener('click', createNewChat);
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+        applyLanguage();
+      });
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchView(tab.dataset.view));
+    });
+
+    document.getElementById('quickSosBtn').addEventListener('click', () => {
+      switchView('sosView');
+    });
+
+    document.getElementById('askSafetyChatBtn').addEventListener('click', () => {
+      switchView('chatView');
+      chatInputEl.value = state.lang === 'hi'
+        ? 'मुझे आपातकालीन स्थिति के लिए शांत कदम-दर-कदम मार्गदर्शन चाहिए।'
+        : 'I need calm step-by-step emergency safety guidance.';
+      sendMessage();
+    });
+
+    chatInputEl.addEventListener('input', autoResizeInput);
+    chatInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+    micBtn.addEventListener('click', startVoice);
+    stopVoiceBtn.addEventListener('click', stopVoice);
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const relation = document.getElementById('contactRelation').value.trim();
+      const phone = document.getElementById('contactPhone').value.trim();
+
+      if (!name || !phone) return;
+
+      state.contacts.push({
+        id: 'c_' + Date.now(),
+        name,
+        relation: relation || 'Trusted',
+        phone
+      });
+      saveContacts();
+      renderContacts();
+      e.target.reset();
+      showToast(state.lang === 'hi' ? 'संपर्क सहेजा गया' : 'Contact saved');
+    });
+
+    document.getElementById('fetchLocationBtn').addEventListener('click', () => {
+      const statusEl = document.getElementById('locationStatusText');
+      if (!navigator.geolocation) {
+        statusEl.textContent = state.lang === 'hi' ? 'इस ब्राउज़र में GPS उपलब्ध नहीं है।' : 'Geolocation is not supported in this browser.';
+        return;
+      }
+      statusEl.textContent = state.lang === 'hi' ? 'लोकेशन प्राप्त की जा रही है...' : 'Fetching coordinates...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lng = pos.coords.longitude.toFixed(5);
+          state.coordsText = `My location: https://maps.google.com/?q=${lat},${lng}`;
+          statusEl.textContent = state.lang === 'hi'
+            ? `लोकेशन जुड़ी: ${lat}, ${lng} (अब SMS ड्राफ्ट में शामिल होगी)`
+            : `Location attached: ${lat}, ${lng} (included in SMS drafts)`;
+          renderContacts();
+        },
+        () => {
+          statusEl.textContent = state.lang === 'hi'
+            ? 'लोकेशन अनुमति अस्वीकृत या अनुपलब्ध।'
+            : 'Location permission denied or unavailable.';
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+    apiKeyInput.addEventListener('change', (e) => {
+      state.apiKey = e.target.value.trim();
+      localStorage.setItem(STORAGE_KEYS.API_KEY, state.apiKey);
+      showToast(state.lang === 'hi' ? 'सेटिंग सहेजी गई' : 'API settings saved');
+    });
+
+    // Initialize App
+    applyLanguage();
+  </script>
+</body>
+</html>
